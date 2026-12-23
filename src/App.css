@@ -42,3 +42,50 @@ main {
   background: var(--error-bg);
   border-left: 4px solid var(--error);
 }
+
+.error p {
+  margin: 0 0 8px;
+}
+
+.success {
+  margin: 8px 0 0;
+  padding: 8px 12px;
+  color: #166534;
+  background: #f0fdf4;
+  border-left: 4px solid #166534;
+}
+
+/* The element stays in the page so screen readers announce new text. */
+.success:empty {
+  padding: 0;
+  border: 0;
+}
+
+section {
+  margin-top: 32px;
+}
+
+h2 {
+  margin: 0 0 8px;
+  font-size: 20px;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 8px 12px;
+  text-align: left;
+  border-bottom: 1px solid #d1d5db;
+}
+
+tbody th {
+  font-weight: 500;
+}
