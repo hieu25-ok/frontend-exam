@@ -1,0 +1,10 @@
+import op0 from './endpoints/health-endpoint.js';
+import op1 from './endpoints/login-endpoint.js';
+import op2 from './endpoints/me-endpoint.js';
+import op3 from './endpoints/logout-endpoint.js';
+import op4 from './endpoints/list-items-endpoint.js';
+import op5 from './endpoints/list-records-endpoint.js';
+import op6 from './endpoints/get-record-endpoint.js';
+import op7 from './endpoints/create-record-endpoint.js';
+import op8 from './endpoints/return-loan-endpoint.js';
+export default [op0,op1,op2,op3,op4,op5,op6,op7,op8];
