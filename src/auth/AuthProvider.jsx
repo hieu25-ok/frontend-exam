@@ -1,6 +1,7 @@
 import { useCallback, useState } from 'react'
 import * as authApi from '../api/authApi.js'
 import { request } from '../api/client.js'
+import { getErrorMessage } from '../api/errorMessages.js'
 import { AuthContext } from './AuthContext.js'
 
 const signedOut = { token: null, user: null, notice: '' }
@@ -35,10 +36,7 @@ export function AuthProvider({ children }) {
           // Compare tokens so a late 401 from Alice cannot sign Bob out.
           setAuth((current) =>
             current.token === token
-              ? {
-                  ...signedOut,
-                  notice: 'Your session has ended. Please sign in again.',
-                }
+              ? { ...signedOut, notice: getErrorMessage(error) }
               : current,
           )
         }
