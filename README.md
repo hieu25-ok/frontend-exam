@@ -105,7 +105,7 @@ Restart the backend first, because a restart resets the data. Then follow the sc
 
 **5. Automated tests**
 
-- [x] Run `npm test`. All 5 tests pass.
+- [ ] Run `npm test`. All 6 tests pass.
 
 ### What the automated tests cover
 
@@ -115,6 +115,7 @@ The tests replace `fetch` with a substituted API.
 |---|---|
 | Failed loan (409) | An error is shown, success is not reported, the catalog is refreshed |
 | Successful loan | Success is reported and both lists are refreshed |
+| Double click | Only one loan request is sent |
 | Viewer | There is no borrow button |
 | Expired session (401) | The user is signed out and private data is removed |
 | Switching users | Alice's delayed response is not shown to Bob |

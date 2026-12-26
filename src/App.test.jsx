@@ -1,4 +1,4 @@
-import { cleanup, render, screen, within } from '@testing-library/react'
+import { act, cleanup, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import App from './App.jsx'
@@ -106,6 +106,23 @@ test('a successful loan reports success and refreshes both lists', async () => {
   expect(await screen.findByRole('row', { name: /Projector active/ })).toBeTruthy()
   expect(await screen.findByRole('row', { name: /Projector 1 0/ })).toBeTruthy()
   expect(screen.queryByRole('alert')).toBeNull()
+})
+
+test('a double click sends only one loan request', async () => {
+  const user = renderApp()
+  await signIn(user, 'alice')
+  const borrow = await screen.findByRole('button', { name: 'Borrow Projector' })
+
+  routes['POST /loans'] = () => reply(201, aliceLoan)
+  // Both clicks happen before React renders again, so the disabled button
+  // cannot stop the second one. Only the ref in handleBorrow can.
+  act(() => {
+    borrow.click()
+    borrow.click()
+  })
+
+  await screen.findByText('You borrowed: Projector.')
+  expect(countRequests('POST /loans')).toBe(1)
 })
 
 test('a viewer cannot borrow', async () => {
